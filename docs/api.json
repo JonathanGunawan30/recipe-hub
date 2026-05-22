@@ -1,0 +1,371 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Recipe Hub RESTful API",
+    "description": "API Spec for Recipe Hub RESTful API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api"
+    }
+  ],
+  "paths": {
+    "/users": {
+      "post" : {
+        "tags": ["Users API"],
+        "description": "Register new user",
+        "summary": "Register new user",
+        "requestBody": {
+          "content": {
+            "application/json" : {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrUpdateUser"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201" : {
+            "description": "Success register users",
+            "content" : {
+              "application/json" : {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type" : "number"
+                    },
+                    "status" : {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref" : "#/components/schemas/User"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags" : ["Users API"],
+        "description": "List all users",
+        "summary": "List all users",
+        "responses": {
+          "200": {
+            "description": "Success get all users",
+            "content": {
+              "application/json" : {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items" : {
+                        "$ref" : "#/components/schemas/User"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recipes": {
+      "get": {
+        "tags" : ["Recipes API"],
+        "description": "List all recipes",
+        "summary": "List all recipes",
+        "responses": {
+          "200": {
+            "description": "Success get all recipes",
+            "content": {
+              "application/json" : {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items" : {
+                        "$ref" : "#/components/schemas/Recipe"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags": ["Recipes API"],
+        "description": "Create new recipe",
+        "summary": "Create new recipe",
+        "requestBody": {
+          "content": {
+            "application/json" : {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrUpdateRecipe"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201" : {
+            "description": "Success register recipe",
+            "content" : {
+              "application/json" : {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type" : "number"
+                    },
+                    "status" : {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref" : "#/components/schemas/Recipe"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/recipes/{recipeID}": {
+      "get": {
+        "tags": ["Recipes API"],
+        "summary": "Get detail recipe by id",
+        "description": "Get detail recipe by id",
+        "parameters" : [
+          {
+            "name": "recipeID",
+            "in": "path",
+            "description": "recipeID",
+            "required": true,
+            "content": {
+
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success get post detail by id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Recipe"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Recipes API"],
+        "summary": "Update recipe",
+        "description": "Update recipe",
+        "parameters" : [
+          {
+            "name": "recipeID",
+            "in": "path",
+            "description": "recipeID",
+            "required": true,
+            "content": {
+
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json" : {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrUpdateRecipe"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success get recipe",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Recipe"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Recipes API"],
+        "summary": "Delete Recipe",
+        "description": "Delete Recipe",
+        "parameters": [
+          {
+            "name": "recipeID",
+            "in": "path",
+            "description": "recipeID",
+            "required": true,
+            "content": {
+
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success delete recipe",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code" : {
+                      "type": "number"
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateOrUpdateUser": {
+        "type" : "object",
+        "properties": {
+          "name" : {
+            "type": "string"
+          },
+          "email": {
+            "type":"string"
+          },
+          "password": {
+            "type":"string"
+          }
+        }
+      },
+      "CreateOrUpdateRecipe": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "ingredients": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "User": {
+        "type" : "object",
+        "properties": {
+          "id" : {
+            "type" : "number"
+          },
+          "name" : {
+            "type": "string"
+          },
+          "email" : {
+            "type": "string"
+          }
+        }
+      },
+      "Recipe": {
+        "type" : "object",
+        "properties": {
+          "id" : {
+            "type" : "number"
+          },
+          "user_id" : {
+            "type": "number"
+          },
+          "name" : {
+            "type": "string"
+          },
+          "description" : {
+            "type": "string"
+          },
+          "ingredients": {
+            "type" : "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

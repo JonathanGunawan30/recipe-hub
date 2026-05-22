@@ -1,0 +1,87 @@
+### Global Variables
+@url = http://localhost:3000
+@api_key = RAHASIA
+@user_id = 1
+@recipe_id = 2
+
+### Register User
+POST {{url}}/api/users
+X-API-Key: {{api_key}}
+Content-Type: application/json
+
+{
+  "name": "Jonathan Gunawan",
+  "email": "jonathangunawan@example.com",
+  "password": "rahasia"
+}
+
+### Get All Users
+GET {{url}}/api/users
+X-API-Key: {{api_key}}
+Accept: application/json
+
+### Create Recipe
+POST {{url}}/api/recipes
+X-API-Key: {{api_key}}
+X-User-ID: {{user_id}}
+Content-Type: application/json
+
+{
+  "name": "Nasi Goreng Spesial",
+  "description": "Nasi goreng dengan bumbu rahasia dan topping lengkap",
+  "ingredients": [
+    {
+      "name": "Nasi Putih",
+      "quantity": "2 piring"
+    },
+    {
+      "name": "Telur",
+      "quantity": "2 butir"
+    },
+    {
+      "name": "Kecap Manis",
+      "quantity": "2 sendok makan"
+    }
+  ]
+}
+
+### Get All Recipes
+GET {{url}}/api/recipes
+X-API-Key: {{api_key}}
+Accept: application/json
+
+### Get Recipe Detail
+GET {{url}}/api/recipes/{{recipe_id}}
+X-API-Key: {{api_key}}
+Accept: application/json
+
+### Update Recipe
+PUT {{url}}/api/recipes/{{recipe_id}}
+X-API-Key: {{api_key}}
+X-User-ID: {{user_id}}
+Content-Type: application/json
+
+{
+  "name": "Nasi Goreng Spesial Update",
+  "description": "Nasi goreng dengan bumbu rahasia, topping lengkap, dan sedikit pedas",
+  "ingredients": [
+    {
+      "name": "Nasi Putih",
+      "quantity": "2 piring"
+    },
+    {
+      "name": "Telur",
+      "quantity": "3 butir"
+    },
+    {
+      "name": "Cabai Rawit",
+      "quantity": "5 buah"
+    }
+  ]
+}
+
+### Delete Recipe
+DELETE {{url}}/api/recipes/{{recipe_id}}
+X-API-Key: {{api_key}}
+X-User-ID: {{user_id}}
+Accept: application/json
